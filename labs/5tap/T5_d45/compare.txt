@@ -1,0 +1,19 @@
+Check                       3-tap release    5-tap trial  result
+------------------------------------------------------------------
+Taps / density target            3 / 45 %       5 / 45 %  info
+Std cells (incl. tap)                   -           1221  info
+Utilization (core)                 29.1 %         43.6 %  info
+Setup WS (all corners)          +15.23 ns       +9.89 ns  PASS
+Hold WS (all corners)            +0.42 ns       +0.44 ns  PASS
+Route DRC                               0              0  PASS
+Magic DRC                               0              0  PASS
+LVS errors                              0              0  PASS
+Antenna nets                            0              0  PASS
+Max slew / cap                      4 / 1         36 / 1  info
+Power (nom tt)                    1.32 mW        2.01 mW  info
+RTL main                            10/10          10/10  PASS
+RTL bring-up                          2/2            2/2  PASS
+GL main                             10/10          10/10  PASS
+GL bring-up                           2/2            2/2  PASS
+------------------------------------------------------------------
+VERDICT: CLEAN (all checks pass)

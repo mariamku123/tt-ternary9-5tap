@@ -1,0 +1,10 @@
+[16:52:00] TAPS=5  PL_TARGET_DENSITY_PCT=45  (localparam TAPS = 5)
+RTL main:                                                         ** TESTS=10 PASS=10 FAIL=0 SKIP=0              84914.01           0.19     444061.80  **
+RTL bringup:                                                         ** TESTS=2 PASS=2 FAIL=0 SKIP=0                    2960.00           0.00     734994.75  **
+[16:52:01] harden start (about 5-15 min)
+[12:53:02] WARNING  [Misc.ReportManufacturability]                   flow.py:701
+                    klayout__drc_error__count not reported.                     
+                    KLayout.DRC may have been skipped.                          
+GL main:                                                         ** TESTS=10 PASS=10 FAIL=0 SKIP=0              84914.01           0.66     129432.22  **
+GL bringup:                                                         ** TESTS=2 PASS=2 FAIL=0 SKIP=0                    2960.00           0.04      84253.32  **
+[16:53:05] done -> labs/5tap/T5_d45/compare.txt

@@ -4,7 +4,8 @@ import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import RisingEdge, FallingEdge, ClockCycles, Timer
 
-TAPS = 3
+import os
+TAPS = int(os.environ.get("TAPS", 5))           # must match project.v
 LOAD, STB, CLR, HI = 1, 2, 4, 8               # uio_in bits
 VALID, SAT, SKIP, WRDY = 4, 5, 6, 7           # uio_out bits
 CODE = {0: 0, 1: 1, -1: 3}                    # weight -> 2-bit code
@@ -64,6 +65,7 @@ async def cyc(dut, data, ctrl):
     await FallingEdge(dut.clk)
 
 async def load(dut, m, codes):
+    codes = list(codes) + [0] * (TAPS - len(codes))    # short lists: remaining taps = 0
     for b in range((TAPS + 3) // 4):
         byte = sum(codes[4*b + k] << (2*k) for k in range(4) if 4*b + k < TAPS)
         await cyc(dut, byte, LOAD | STB)
@@ -100,7 +102,7 @@ async def test_all_codes(dut):
     for c0 in range(4):
         for c1 in range(4):
             for c2 in range(4):
-                await load(dut, m, [c0, c1, c2])
+                await load(dut, m, [c0, c1, c2] + [(c0 + c1 + c2 + k) % 4 for k in range(TAPS - 3)])
                 for x in (5, -7, 0, 100):
                     await send(dut, m, x)
 
@@ -117,10 +119,10 @@ async def test_directed(dut):
     assert m.skip, "zero window must report all_skip"
     await load(dut, m, [CODE[1]] * TAPS)
     for _ in range(TAPS): y = await send(dut, m, 127)
-    assert y == 381 and bit(dut.uio_out.value, SAT)     # + saturation -> 0x7F
+    assert y == 127 * TAPS and bit(dut.uio_out.value, SAT)     # + saturation -> 0x7F
     await load(dut, m, [CODE[-1]] * TAPS)
     for _ in range(TAPS): y = await send(dut, m, 127)
-    assert y == -381                                    # - saturation -> 0x80
+    assert y == -127 * TAPS                                    # - saturation -> 0x80
 
 @cocotb.test()
 async def test_reload(dut):

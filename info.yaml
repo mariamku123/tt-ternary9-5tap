@@ -1,12 +1,12 @@
 project:
-  title:        "Ternary CNN 1-D Convolution Processor"
+  title:        "Ternary CNN 1-D Convolution Processor (5-tap)"
   author:       "Mariam"
   discord:      ""
-  description:  "Streaming 3-tap 1-D convolution with ternary weights (-1/0/+1): add/subtract/skip, zero-skipping, 8-bit saturated output"
+  description:  "Streaming 5-tap 1-D convolution with ternary weights (-1/0/+1): add/subtract/skip, zero-skipping, 8-bit saturated output"
   language:     "Verilog"
   clock_hz:     25000000
   tiles: "1x1"
-  top_module:  "tt_um_ccen621"
+  top_module:  "tt_um_ccen621_5tap"
   source_files:
     - "project.v"
     - "ternary_conv.v"
